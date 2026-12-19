@@ -1,0 +1,15 @@
+# Local production files
+成片.mp4
+*.blend
+*.blend1
+
+# Working files and caches
+work/
+lfs/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# Codex source masters stay local; the site uses website/assets
+outputs/
