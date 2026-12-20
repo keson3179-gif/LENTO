@@ -14,16 +14,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=film1">
+  <link rel="stylesheet" href="css/site.css?v=motion3">
 </head>
 <body>
   <a class="skip" href="#main">跳到主要內容</a>
 
-  <div class="announce">
-    <p>慢生活　時間　記憶</p>
-    <p>花序未央　EMBER OF BLOOM</p>
-    <p>中性香氛　30 ml</p>
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient-wash"></span>
+    <span class="ambient-orb orb-a"></span>
+    <span class="ambient-orb orb-b"></span>
+    <span class="ambient-orb orb-c"></span>
+    <span class="ambient-shaft"></span>
+    <span class="ambient-spot"></span>
+    <span class="ambient-grain"></span>
   </div>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
   <header class="site-header" id="top">
     <a class="brand" href="#top" aria-label="LENTO 首頁">LENTO</a>
@@ -43,6 +48,7 @@
         <source media="(max-width: 980px)" srcset="assets/product/lento/mobile.webp">
         <img src="assets/product/lento/wide.webp" width="3200" height="1600" alt="花序未央立於淺色石台上，左側留有柔光牆面" fetchpriority="high">
       </picture>
+      <span class="hero-light" aria-hidden="true"></span>
       <p class="hero-mark" aria-hidden="true">LENTO</p>
       <div class="hero-copy">
         <p class="kicker">中性香氛</p>
@@ -295,6 +301,6 @@
     <p>慢一點　讓氣味留下來</p>
   </footer>
 
-  <script src="js/site.js?v=film1"></script>
+  <script src="js/site.js?v=motion4"></script>
 </body>
 </html>
