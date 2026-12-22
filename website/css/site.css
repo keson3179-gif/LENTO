@@ -467,6 +467,9 @@ h1, h2, h3 { font-weight: 500; line-height: 1.25; }
   line-height: 1.15;
   margin-bottom: 12px;
 }
+.scent-copy {
+  container-type: inline-size;
+}
 .scent-copy h3 { font-size: 24px; margin-bottom: 10px; }
 .scent-copy > p:not(.kicker):not(.product-name) {
   max-width: 26em;
@@ -474,7 +477,7 @@ h1, h2, h3 { font-weight: 500; line-height: 1.25; }
 }
 .specs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(min-content, 1fr) minmax(min-content, 1fr);
   gap: 18px 24px;
   margin: 28px 0;
 }
@@ -482,6 +485,10 @@ h1, h2, h3 { font-weight: 500; line-height: 1.25; }
   font-size: 12px;
   letter-spacing: 0.16em;
   color: var(--announce);
+}
+.specs .spec-nowrap { white-space: nowrap; }
+@container (max-width: 360px) {
+  .specs { grid-template-columns: 1fr; }
 }
 .scent-flat {
   margin: 0;
