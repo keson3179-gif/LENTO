@@ -254,24 +254,17 @@ h1, h2, h3 { font-weight: 500; line-height: 1.25; }
   background: #e7dfd2;
   overflow: hidden;
 }
-.hero picture {
+.hero-video {
   position: absolute;
   inset: 0;
-  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
-  transition: transform 0.45s ease;
-}
-.hero picture,
-.hero img {
   width: 100%;
   height: 100%;
-}
-.hero img {
-  position: absolute;
-  inset: 0;
+  max-width: none;
   object-fit: cover;
-  object-position: 68% center;
-  transform-origin: 68% center;
-  animation: hero-breathe 16s ease-in-out infinite alternate;
+  object-position: center;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  transition: transform 0.45s ease;
+  background: #e7dfd2;
 }
 .hero-light {
   position: absolute;
@@ -279,16 +272,20 @@ h1, h2, h3 { font-weight: 500; line-height: 1.25; }
   z-index: 1;
   pointer-events: none;
   background:
+    linear-gradient(90deg, rgba(243, 238, 228, 0.58) 0%, rgba(243, 238, 228, 0.22) 38%, transparent 62%),
     radial-gradient(ellipse 52% 68% at var(--hx, 26%) var(--hy, 18%), rgba(255, 250, 240, 0.34), transparent 62%),
     linear-gradient(118deg, transparent 24%, rgba(255, 248, 230, 0.22) 44%, transparent 58%);
-  background-size: auto, 240% 100%;
+  background-size: auto, auto, 240% 100%;
   animation: hero-light 12s ease-in-out infinite alternate;
 }
 .hero-mark {
   position: relative;
   z-index: 2;
   padding: 8.4vh 0 0 9vw;
-  font: 500 clamp(72px, 13.5vw, 168px)/0.82 var(--display);
+  font: 800 clamp(72px, 13.5vw, 168px)/0.82 var(--display);
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 24, "wght" 800;
+  -webkit-text-stroke: 1px currentColor;
   letter-spacing: 0.04em;
   text-align: left;
   color: var(--ink);
@@ -771,16 +768,10 @@ h1, h2, h3 { font-weight: 500; line-height: 1.25; }
     min-height: 0;
     display: grid;
   }
-  .hero picture {
+  .hero-video {
     position: relative;
     height: 62vh;
     inset: auto;
-  }
-  .hero img {
-    position: absolute;
-    height: 62vh;
-    object-position: center;
-    transform-origin: center;
   }
   .hero-light {
     height: 62vh;
@@ -863,7 +854,7 @@ h1, h2, h3 { font-weight: 500; line-height: 1.25; }
   .ambient-grain,
   .ambient-wash,
   .ambient-shaft,
-  .hero img,
+  .hero-video,
   .hero-light,
   .hero-mark,
   .hero-copy,
@@ -883,7 +874,7 @@ h1, h2, h3 { font-weight: 500; line-height: 1.25; }
     animation: none;
   }
   .ambient-spot,
-  .hero picture { transition: none; }
+  .hero-video { transition: none; }
   .story-visual img,
   .close img { transform: none; }
 }

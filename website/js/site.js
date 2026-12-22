@@ -2,6 +2,7 @@ const header = document.querySelector(".site-header");
 const headerNav = document.getElementById("site-nav");
 const navToggle = document.querySelector(".nav-toggle");
 const video = document.getElementById("film-video");
+const heroVideo = document.getElementById("hero-video");
 const player = document.getElementById("player");
 const playOverlay = document.getElementById("play-overlay");
 const playBtn = document.getElementById("play-btn");
@@ -166,6 +167,30 @@ if (reduceMotion) {
     });
   }, { threshold: 0.05, rootMargin: "0px 0px -4% 0px" });
   revealTargets.forEach((el) => observer.observe(el));
+}
+
+function syncHeroVideo() {
+  if (!heroVideo) return;
+  heroVideo.muted = true;
+  heroVideo.defaultMuted = true;
+  if (reduceMotion) {
+    heroVideo.pause();
+    heroVideo.removeAttribute("autoplay");
+    return;
+  }
+  const heroVisible = hero && hero.getBoundingClientRect().bottom > 0;
+  if (heroVisible) {
+    if (heroVideo.paused) heroVideo.play().catch(() => {});
+  } else if (!heroVideo.paused) {
+    heroVideo.pause();
+  }
+}
+
+if (heroVideo) {
+  heroVideo.muted = true;
+  heroVideo.setAttribute("muted", "");
+  syncHeroVideo();
+  window.addEventListener("scroll", syncHeroVideo, { passive: true });
 }
 
 syncPlayState();
