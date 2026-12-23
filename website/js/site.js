@@ -1,3 +1,59 @@
+const openedWithHash = Boolean(location.hash);
+let userHasInteracted = false;
+
+function blurOffscreenFocus() {
+  if (openedWithHash || userHasInteracted || location.hash) return;
+  const el = document.activeElement;
+  if (!el || el === document.body || el === document.documentElement) return;
+  if (typeof el.getBoundingClientRect !== "function" || typeof el.blur !== "function") return;
+  if (el.getBoundingClientRect().top > window.innerHeight * 0.85) el.blur();
+}
+
+function pinToTopIfNeeded() {
+  if (openedWithHash || userHasInteracted || location.hash) return;
+  blurOffscreenFocus();
+  if (window.scrollY !== 0 || window.scrollX !== 0) {
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = previous;
+  }
+}
+
+function markUserInteraction() {
+  userHasInteracted = true;
+}
+
+["touchstart", "pointerdown", "wheel", "keydown"].forEach((type) => {
+  window.addEventListener(type, markUserInteraction, { passive: true, once: true });
+});
+
+window.addEventListener("scroll", pinToTopIfNeeded, { passive: true });
+window.addEventListener("pageshow", (event) => {
+  if (!event.persisted) pinToTopIfNeeded();
+});
+window.addEventListener("load", () => {
+  pinToTopIfNeeded();
+  requestAnimationFrame(pinToTopIfNeeded);
+  window.setTimeout(pinToTopIfNeeded, 80);
+  window.setTimeout(pinToTopIfNeeded, 320);
+  window.setTimeout(pinToTopIfNeeded, 800);
+  document.documentElement.classList.add("is-ready");
+});
+
+document.addEventListener("focusin", (event) => {
+  if (openedWithHash || userHasInteracted || location.hash) return;
+  const el = event.target;
+  if (!(el instanceof HTMLElement) || el === document.body) return;
+  if (el.getBoundingClientRect().top > window.innerHeight * 0.85) {
+    el.blur();
+    pinToTopIfNeeded();
+  }
+});
+
+pinToTopIfNeeded();
+
 const header = document.querySelector(".site-header");
 const headerNav = document.getElementById("site-nav");
 const navToggle = document.querySelector(".nav-toggle");
@@ -189,6 +245,7 @@ function syncHeroVideo() {
 if (heroVideo) {
   heroVideo.muted = true;
   heroVideo.setAttribute("muted", "");
+  heroVideo.addEventListener("playing", pinToTopIfNeeded);
   syncHeroVideo();
   window.addEventListener("scroll", syncHeroVideo, { passive: true });
 }

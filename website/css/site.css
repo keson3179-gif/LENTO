@@ -19,7 +19,11 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: auto;
+  overflow-anchor: none;
+}
+html.is-ready { scroll-behavior: smooth; }
 body {
   margin: 0;
   color: var(--ink);
@@ -778,10 +782,12 @@ h1, h2, h3 { font-weight: 500; line-height: 1.25; }
   .hero-video {
     position: relative;
     height: 62vh;
+    height: 62svh;
     inset: auto;
   }
   .hero-light {
     height: 62vh;
+    height: 62svh;
     bottom: auto;
   }
   .hero-mark {
@@ -855,7 +861,8 @@ h1, h2, h3 { font-weight: 500; line-height: 1.25; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html,
+  html.is-ready { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .ambient-orb,
   .ambient-grain,

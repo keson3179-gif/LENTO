@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  </script>
   <title>LENTO｜慢一點 讓氣味留下來</title>
   <meta name="description" content="LENTO 中性香氛 花序未央">
   <meta property="og:title" content="LENTO｜慢一點 讓氣味留下來">
@@ -13,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600;6..96,700;6..96,800&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/site.css?v=conc1">
+  <link rel="stylesheet" href="css/site.css?v=noscroll2">
 </head>
 <body>
   <a class="skip" href="#main">跳到主要內容</a>
@@ -43,7 +46,7 @@
 
   <main id="main">
     <section class="hero">
-      <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/film/hero-poster.webp" aria-hidden="true">
+      <video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/film/hero-poster.webp" width="1920" height="1080" aria-hidden="true">
         <source src="assets/film/ember-white-lab.mp4" type="video/mp4">
       </video>
       <span class="hero-light" aria-hidden="true"></span>
@@ -299,6 +302,6 @@
     <p>慢一點　讓氣味留下來</p>
   </footer>
 
-  <script src="js/site.js?v=hero-film1"></script>
+  <script src="js/site.js?v=noscroll2"></script>
 </body>
 </html>
